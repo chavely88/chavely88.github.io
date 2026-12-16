@@ -397,6 +397,18 @@ img:not([src]){visibility:hidden}
 
 /* Korean glyphs inside the Latin italic accents stay upright (no faux italic) */
 .yr,.press .src,.wi-y,.wi-n,.wi-h,.name .alt,.shelf .cap,.certs figcaption{font-synthesis:none}
+
+/* Mobile top bar stays on one line in both languages; 44px touch targets */
+.lang button{min-height:44px}
+.lg-s{display:none}
+@media (max-width:640px){
+ .top{flex-wrap:nowrap;gap:8px}
+ .nav{flex-wrap:nowrap;gap:0 14px;min-width:0}
+ .nav a{font-size:13px;min-height:44px;white-space:nowrap}
+ .lang{margin-left:auto;flex:none}
+ .lang button{padding:0 10px;font-size:13px;min-width:44px;justify-content:center}
+ .lg-l{display:none}.lg-s{display:inline}
+}
 </style>
 </head>
 <body>
@@ -405,8 +417,8 @@ img:not([src]){visibility:hidden}
   <div class="top">
     <nav class="nav" aria-label="Sections"><a href="#brands"><span lang="ko" class="t-ko">건강식 브랜드</span><span lang="en" class="t-en">Food brands</span></a><a href="#book"><span lang="ko" class="t-ko">저서</span><span lang="en" class="t-en">Book</span></a><a href="#work"><span lang="ko" class="t-ko">경력</span><span lang="en" class="t-en">Work</span></a><a href="#press"><span lang="ko" class="t-ko">언론</span><span lang="en" class="t-en">Press</span></a></nav>
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="btn-ko" aria-pressed="true">한국어</button>
-      <button type="button" id="btn-en" aria-pressed="false">English</button>
+      <button type="button" id="btn-ko" aria-pressed="true" aria-label="한국어"><span class="lg-l">한국어</span><span class="lg-s" aria-hidden="true">KO</span></button>
+      <button type="button" id="btn-en" aria-pressed="false" aria-label="English"><span class="lg-l">English</span><span class="lg-s" aria-hidden="true">EN</span></button>
     </div>
   </div>
 
