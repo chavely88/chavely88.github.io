@@ -168,7 +168,7 @@
 /* Editorial: an oversized grotesk masthead, serif italic accents, full-bleed product photography on warm paper. */
 :root{--paper:#f3f1ec;--ink:#0f0f0f;--soft:#5c5a55;--line:#d6d2c9;--accent:#b8390f;
  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
- --serif:"Instrument Serif",Georgia,serif;color-scheme:light}
+ --serif:"Instrument Serif",Georgia,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",serif;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--sans);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;
@@ -391,6 +391,12 @@ img:not([src]){visibility:hidden}
 .certs.fan figcaption{text-align:center;opacity:0;transition:opacity .4s}
 @media (hover:hover){.certs.fan:hover figure{margin:0 8px;rotate:0deg;translate:0 0}.certs.fan:hover figcaption{opacity:1}}
 @media (hover:none){.certs.fan figure{margin:0 4px;rotate:0deg;translate:0 0}.certs.fan figcaption{opacity:1}}
+
+.name .word{display:inline-block;white-space:nowrap}
+#page[data-show="en"] .name{font-size:clamp(60px,10.5vw,160px)}
+
+/* Korean glyphs inside the Latin italic accents stay upright (no faux italic) */
+.yr,.press .src,.wi-y,.wi-n,.wi-h,.name .alt,.shelf .cap,.certs figcaption{font-synthesis:none}
 </style>
 </head>
 <body>
@@ -820,7 +826,12 @@ img:not([src]){visibility:hidden}
     document.querySelectorAll('.name > span').forEach(function (sp) {
       var t = sp.firstChild; if (!t || t.nodeType !== 3) return;
       var line = document.createElement('span'); line.className = 'line'; line.setAttribute('aria-hidden', 'true');
-      Array.from(t.textContent).forEach(function (c) { var e = document.createElement('span'); e.className = 'ch'; e.textContent = c; line.appendChild(e); });
+      t.textContent.split(' ').forEach(function (w, wi) {
+        if (wi) line.appendChild(document.createTextNode(' '));
+        var word = document.createElement('span'); word.className = 'word';
+        Array.from(w).forEach(function (c) { var e = document.createElement('span'); e.className = 'ch'; e.textContent = c; word.appendChild(e); });
+        line.appendChild(word);
+      });
       var sr = document.createElement('span'); sr.textContent = t.textContent; sr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
       sp.replaceChild(line, t); sp.insertBefore(sr, line);
     });
