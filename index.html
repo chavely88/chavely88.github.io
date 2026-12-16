@@ -352,6 +352,45 @@ button,summary,a{cursor:pointer}
  .timeline .job>.shot.tall{width:100%;object-fit:contain;background:#0f0f0f}
  section>h2{font-size:44px}
 }
+/* v4: selected-work index with cursor-follow preview, fanned certificates, quiet image failures */
+img{color:transparent;font-size:0}
+img:not([src]){visibility:hidden}
+.work-index{padding:0 0 120px}
+.wi-h{margin:0 0 12px;font:italic 400 22px/1 var(--serif);letter-spacing:0;color:var(--soft)}
+.work-index ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.work-index li{border-bottom:1px solid var(--ink)}
+.work-index a{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,auto) 96px;align-items:baseline;gap:16px;padding:22px 0;text-decoration:none;color:var(--ink);transition:color .35s,padding .5s cubic-bezier(.16,1,.3,1)}
+.wi-n{font:italic 400 18px/1 var(--serif);letter-spacing:0;color:var(--soft)}
+.wi-t{font:700 clamp(32px,4.6vw,72px)/1 var(--sans);letter-spacing:-.05em}
+.wi-r{font-size:14px;font-weight:500;color:var(--soft);text-align:right}
+.wi-y{font:italic 400 20px/1 var(--serif);letter-spacing:0;text-align:right;font-variant-numeric:tabular-nums}
+.wi-thumb{display:none}
+@media (hover:hover){
+ .work-index ul:hover a{color:#bdb9b1}
+ .work-index ul:hover a:hover{color:var(--ink);padding-left:20px}
+}
+.work-index a:hover .wi-y,.work-index a:focus-visible .wi-y{color:var(--accent)}
+.wi-float{position:fixed;left:0;top:0;width:320px;height:230px;object-fit:cover;border-radius:6px;pointer-events:none;z-index:20;opacity:0;scale:.8;box-shadow:0 30px 60px -20px rgb(0 0 0/.35);transition:opacity .3s,scale .5s cubic-bezier(.16,1,.3,1)}
+.wi-float.on{opacity:1;scale:1}
+@media (hover:none),(max-width:900px){.wi-float{display:none}}
+@media (max-width:700px){
+ .work-index{padding-bottom:72px}
+ .work-index a{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"img t y" "img r r";gap:2px 14px;padding:12px 0;align-items:center}
+ .wi-n{display:none}
+ .wi-thumb{display:block;grid-area:img;width:64px;height:64px;object-fit:cover;border-radius:4px}
+ .wi-t{grid-area:t;font-size:24px}
+ .wi-r{grid-area:r;text-align:left;font-size:13px}
+ .wi-y{grid-area:y;font-size:16px}
+}
+.certs.fan{display:flex;justify-content:center;max-width:640px;padding:24px 0 8px}
+.certs.fan figure{flex:0 1 200px;margin:0 -24px;transition:rotate .6s cubic-bezier(.16,1,.3,1),translate .6s cubic-bezier(.16,1,.3,1),margin .6s cubic-bezier(.16,1,.3,1)}
+.certs.fan img{border:0;border-radius:4px;box-shadow:0 18px 40px -16px rgb(0 0 0/.35);background:#fbf7e6}
+.certs.fan figure:nth-child(1){rotate:-7deg;translate:0 14px}
+.certs.fan figure:nth-child(2){z-index:1}
+.certs.fan figure:nth-child(3){rotate:7deg;translate:0 14px}
+.certs.fan figcaption{text-align:center;opacity:0;transition:opacity .4s}
+@media (hover:hover){.certs.fan:hover figure{margin:0 8px;rotate:0deg;translate:0 0}.certs.fan:hover figcaption{opacity:1}}
+@media (hover:none){.certs.fan figure{margin:0 4px;rotate:0deg;translate:0 0}.certs.fan figcaption{opacity:1}}
 </style>
 </head>
 <body>
@@ -391,10 +430,18 @@ button,summary,a{cursor:pointer}
     <img class="portrait" src="img/hyunju-cha.jpg" width="480" height="480" alt="차현주 (Hyunju Cha) 프로필 사진">
   </header>
 
-  <div class="shelf">
-    <div class="shelf-row"><a href="#sweetherapy" style="--r:0.815"><span class="ph"><img src="img/sweetherapy.jpg" width="900" height="1104" alt=""></span><span class="cap"><span lang="ko" class="t-ko">Sweetherapy</span><span lang="en" class="t-en">Sweetherapy</span></span></a><a href="#ricemonster" style="--r:1.5"><span class="ph"><img src="img/ricemonster.jpg" width="1179" height="668" alt=""></span><span class="cap"><span lang="ko" class="t-ko">RiceMonster</span><span lang="en" class="t-en">RiceMonster</span></span></a></div>
-    <div class="shelf-row"><a href="#book" style="--r:0.749"><span class="ph"><img src="img/book-my-vegeketo-recipes.jpg" width="600" height="801" alt=""></span><span class="cap"><span lang="ko" class="t-ko">마이 키토채식 레시피</span><span lang="en" class="t-en">My VegeKeto Recipes</span></span></a><a href="#meatplay" style="--r:1.5"><span class="ph"><img src="img/meatplay.jpg" width="1000" height="635" alt=""></span><span class="cap"><span lang="ko" class="t-ko">Meatplay</span><span lang="en" class="t-en">Meatplay</span></span></a></div>
-  </div>
+  <nav class="work-index" aria-label="Selected work">
+    <p class="wi-h"><span lang="ko" class="t-ko">주요 작업</span><span lang="en" class="t-en">Selected work</span></p>
+    <ul>
+    <li><a href="#sweetherapy" data-img="img/sweetherapy.jpg"><span class="wi-n">01</span><span class="wi-t">Sweetherapy</span><span class="wi-r"><span lang="ko" class="t-ko">저당 잼 브랜드 · 창업</span><span lang="en" class="t-en">Low-sugar jam brand · Founder</span></span><span class="wi-y">2016–19</span><img class="wi-thumb" src="img/sweetherapy.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#ricemonster" data-img="img/ricemonster.jpg"><span class="wi-n">02</span><span class="wi-t">RiceMonster</span><span class="wi-r"><span lang="ko" class="t-ko">냉동 곤약밥 · 창업</span><span lang="en" class="t-en">Frozen konjac rice · Founder</span></span><span class="wi-y">2018–19</span><img class="wi-thumb" src="img/ricemonster.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#book" data-img="img/book-my-vegeketo-recipes.jpg"><span class="wi-n">03</span><span class="wi-t"><span lang="ko" class="t-ko">마이 키토채식 레시피</span><span lang="en" class="t-en">My VegeKeto Recipes</span></span><span class="wi-r"><span lang="ko" class="t-ko">요리책 · 저자</span><span lang="en" class="t-en">Cookbook · Author</span></span><span class="wi-y">2021</span><img class="wi-thumb" src="img/book-my-vegeketo-recipes.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#meatplay" data-img="img/meatplay.jpg"><span class="wi-n">04</span><span class="wi-t">Meatplay</span><span class="wi-r"><span lang="ko" class="t-ko">RMR 브랜드 · 런칭</span><span lang="en" class="t-en">RMR brand · Launch</span></span><span class="wi-y">2019–21</span><img class="wi-thumb" src="img/meatplay.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#kitox" data-img="img/kitox.jpg"><span class="wi-n">05</span><span class="wi-t">KITOX</span><span class="wi-r"><span lang="ko" class="t-ko">뷰티·생활용품 · 브랜딩</span><span lang="en" class="t-en">Beauty &amp; lifestyle · Branding</span></span><span class="wi-y">2018–19</span><img class="wi-thumb" src="img/kitox.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="#priveat" data-img="img/priveat-app.jpg"><span class="wi-n">06</span><span class="wi-t">The Priveat</span><span class="wi-r"><span lang="ko" class="t-ko">소셜다이닝 · 대표</span><span lang="en" class="t-en">Social dining · CEO</span></span><span class="wi-y">2023–25</span><img class="wi-thumb" src="img/priveat-app.jpg" alt="" loading="lazy"></a></li>
+    </ul>
+  </nav>
+  <img class="wi-float" alt="" aria-hidden="true">
 
   <section id="brands">
     <h2><span class="h2in"><span lang="ko" class="t-ko">건강식 브랜드</span><span lang="en" class="t-en">Food brands</span></span></h2>
@@ -475,7 +522,7 @@ button,summary,a{cursor:pointer}
           <span class="meta t-en" lang="en">Dalemain, Cumbria, UK</span>
           <p class="t-ko" lang="ko">Sweetherapy(스윗테라피) 이름으로 출품. 동상: 바닐라 오렌지 마말레이드 · 입선(Certificate of Merit): 금귤 마말레이드, 라벤더 레몬 마말레이드. 출품용으로 만들어 판매하지 않은 제품입니다.</p>
           <p class="t-en" lang="en">Entered as Sweetherapy. Bronze: Vanilla Orange Marmalade · Certificate of Merit: Kumquat Marmalade, Lavender Lemon Marmalade. Made for the competition, not sold.</p>
-          <div class="certs">
+          <div class="certs fan">
             <figure><img src="img/marmalade-bronze.jpg" width="720" height="900" loading="lazy" alt="2019 The World's Original Marmalade Awards 동상 증서: Vanilla Orange Marmalade, Awarded to Sweetherapy / Bronze certificate, Vanilla Orange Marmalade, awarded to Sweetherapy"><figcaption><span lang="ko" class="t-ko">동상 · 바닐라 오렌지</span><span lang="en" class="t-en">Bronze · Vanilla Orange</span></figcaption></figure>
             <figure><img src="img/marmalade-merit-kumquat.jpg" width="720" height="900" loading="lazy" alt="2019 The World's Original Marmalade Awards 입선(Certificate of Merit) 증서: Kumquat Marmalade, Awarded to Sweetherapy / Certificate of Merit, Kumquat Marmalade, awarded to Sweetherapy"><figcaption><span lang="ko" class="t-ko">입선 · 금귤</span><span lang="en" class="t-en">Merit · Kumquat</span></figcaption></figure>
             <figure><img src="img/marmalade-merit-lavender-lemon.jpg" width="720" height="900" loading="lazy" alt="2019 The World's Original Marmalade Awards 입선(Certificate of Merit) 증서: Lavender Lemon Marmalade, Awarded to Sweetherapy / Certificate of Merit, Lavender Lemon Marmalade, awarded to Sweetherapy"><figcaption><span lang="ko" class="t-ko">입선 · 라벤더 레몬</span><span lang="en" class="t-en">Merit · Lavender Lemon</span></figcaption></figure>
@@ -507,7 +554,7 @@ button,summary,a{cursor:pointer}
         </div>
         
       </div>
-      <div class="item job">
+      <div class="item job" id="priveat">
         <span class="yr">2023.06 – 2025.11</span>
         <div class="what">
         <h3 lang="ko" class="t-ko">대표, (주)더프라이빗</h3>
@@ -557,7 +604,7 @@ button,summary,a{cursor:pointer}
         </div>
         <img class="shot" src="img/meatplay.jpg" width="1000" height="635" loading="lazy" alt="Meatplay RMR 밀키트 패키지: 우가 우삼겹초밥 / Meatplay RMR meal kit package, Wooga beef brisket sushi rice">
       </div>
-      <div class="item job">
+      <div class="item job" id="kitox">
         <span class="yr">2018.12 – 2019.10</span>
         <div class="what">
         <h3 lang="ko" class="t-ko">BM 팀장, (주)시그니처컴퍼니</h3>
@@ -784,9 +831,9 @@ button,summary,a{cursor:pointer}
       .from('.roles li:not([hidden])', { y: 12, opacity: 0, duration: 0.6, stagger: 0.04 }, '-=0.8')
       .from('.lede', { y: 16, opacity: 0, duration: 0.8 }, '-=0.5');
 
-    // Photo shelf: wipe up from the bottom edge, staggered
-    gsap.from('.shelf .ph', { clipPath: 'inset(100% 0 0 0)', duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.5 });
-    gsap.from('.shelf .ph img', { scale: 1.25, duration: 1.6, ease: 'expo.out', stagger: 0.1, delay: 0.5, clearProps: 'transform' });
+    // Work index rows settle in after the masthead
+    gsap.from('.work-index li', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, delay: 0.6 });
+    
 
     // Section titles slide up out of their own line
     gsap.utils.toArray('section > h2').forEach(function (h) {
@@ -794,7 +841,7 @@ button,summary,a{cursor:pointer}
     });
 
     // Feature and career photos: clip reveal, then a slow drift while scrolling past
-    gsap.utils.toArray('.feature > .shot, .timeline .job > .shot, .certs figure, .press .item .shot').forEach(function (img) {
+    gsap.utils.toArray('.feature > .shot, .timeline .job > .shot, .press .item .shot').forEach(function (img) {
       gsap.from(img, { clipPath: 'inset(12% 12% 12% 12%)', opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 88%' } });
     });
     gsap.utils.toArray('.feature.wide > .shot').forEach(function (img) {
@@ -812,6 +859,18 @@ button,summary,a{cursor:pointer}
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { ScrollTrigger.refresh(); }); });
   document.querySelectorAll('.faq details').forEach(function (d) { d.addEventListener('toggle', function () { ScrollTrigger.refresh(); }); });
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+(function(){ // cursor-follow preview for the work index (desktop pointers only)
+  var f=document.querySelector('.wi-float'); if(!f||!matchMedia('(hover:hover) and (min-width:901px)').matches) return;
+  var x=0,y=0,cx=0,cy=0,raf=0;
+  function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;f.style.translate=(cx+28)+'px '+(cy-115)+'px';raf=requestAnimationFrame(loop);}
+  document.querySelectorAll('.work-index a').forEach(function(a){
+    a.addEventListener('mouseenter',function(){f.src=a.dataset.img;f.classList.add('on');if(!raf){cx=x;cy=y;loop();}});
+    a.addEventListener('mouseleave',function(){f.classList.remove('on');});
+  });
+  addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;},{passive:true});
 })();
 </script>
 </body>
